@@ -1,0 +1,13 @@
+[Unit]
+Description=Remote Diagnostics Service
+After=network-online.target
+
+[Service]
+User=<USERNAME>
+WorkingDirectory=/home/<USERNAME>/PingBot/agent
+ExecStart=/usr/bin/python3 /home/<USERNAME>/PingBot/agent/remote_diag_service.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
